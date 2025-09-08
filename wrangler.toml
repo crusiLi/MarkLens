@@ -1,0 +1,21 @@
+name = "marklens-r2-upload"
+main = "worker/src/worker.ts"
+compatibility_date = "2024-08-20"
+
+[[r2_buckets]]
+# 将 R2 存储桶绑定为环境变量 R2_BUCKET
+binding = "R2_BUCKET"
+bucket_name = "your-r2-bucket-name"
+# 可选：automatic / eu / fedramp-moderate / in / na / weur
+jurisdiction = "automatic"
+
+[vars]
+# 若配置自定义 CDN 域名（已指向 R2 公有桶或网关），Worker 将返回该域名下的直链
+# 例如："https://cdn.example.com"
+PUBLIC_BASE_URL = ""
+# 是否要求前端携带 Bearer Token 进行轻量鉴权（建议开启）
+REQUIRE_AUTH = "true"
+
+# 机密令牌请使用 secret 管理（不写入仓库）：
+# npx wrangler secret put AUTH_TOKENS
+# 多个 token 使用逗号分隔：tokenA,tokenB 
